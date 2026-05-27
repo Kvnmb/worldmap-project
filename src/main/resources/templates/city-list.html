@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org"
+	xmlns:sec="http://thymeleaf.org/extras/spring-security">
+
+<head>
+<link rel="stylesheet" th:href="@{/css/worldmap.css}">
+<title>World Map Cities</title>
+<style>
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th, td {
+	border: 1px solid #ddd;
+	padding: 8px;
+	text-align: left;
+}
+
+th {
+	background-color: #f2f2f2;
+}
+
+.capital {
+	color: green;
+	font-weight: bold;
+}
+</style>
+</head>
+<body>
+<!-- 
+	<div id="auth-config"
+		th:data-logged-in="${#authorization.expression('isAuthenticated()')}"
+		style="display: none;"></div>
+ -->
+ 
+	<div id="auth-config"
+		th:data-logged-in="${#authorization.expression('isAuthenticated()')}"
+		th:data-username="${#authentication.name}" style="display: none;">
+	</div>
+	
+	<!-- 
+	<a id="btnLogin" th:href="@{/login}" class="btn btn-primary">Login</a>
+
+	<form id="btnLogout" th:action="@{/logout}" method="post"
+		style="display: none;">
+		<button type="submit" class="btn btn-danger">Logout</button>
+	</form>
+ -->
+
+	<table class="table align-middle">
+		<tr>
+			<td><a id="btnLogin" th:href="@{/login}" class="btn btn-primary">Login</a>
+				<form id="btnLogout" th:action="@{/logout}" method="post"
+					style="display: none;">
+					<button type="submit" class="btn btn-danger">Logout</button>
+				</form></td>
+			<td><span id="displayUsername"></span></td>
+		</tr>
+	</table>
+
+	<script th:src="@{/js/auth-toggle.js}"></script>
+
+	<h2>City List</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>English Name</th>
+				<th>Original Name</th>
+				<th>Country</th>
+				<th>Capital?</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="city : ${cities}">
+				<td th:text="${city.id}"></td>
+				<td th:text="${city.englishName}"></td>
+				<td th:text="${city.originalName ?: 'N/A'}"></td>
+				<td th:text="${city.country}"></td>
+				<td th:text="${city.isCapital ? 'Yes' : 'No'}"
+					th:classappend="${city.isCapital} ? 'capital'"></td>
+			</tr>
+		</tbody>
+	</table>
+	<div sec:authorize="hasRole('ADMIN')">
+		<a th:href="@{/city-list-edit}" class="btn btn-primary"> Edit </a>
+	</div>
+</body>
+</html>

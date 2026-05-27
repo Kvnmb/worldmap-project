@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New City</title>
+    <!-- Using Bootstrap for quick styling -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Add a New City</h3>
+                </div>
+                <div class="card-body">
+                    <!-- The th:action and th:object connect to your Spring Controller -->
+                    <form th:action="@{/create-cities}" th:object="${city}" method="post">
+                        
+                        <div class="mb-3">
+                            <label for="englishName" class="form-label">English Name</label>
+                            <input type="text" th:field="*{englishName}" class="form-control" id="englishName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="originalName" class="form-label">Original Name</label>
+                            <input type="text" th:field="*{originalName}" class="form-control" id="originalName">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="country" class="form-label">Country</label>
+                            <textarea th:field="*{country}" class="form-control" id="country" rows="2" required></textarea>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" th:field="*{isCapital}" class="form-check-input" id="isCapital">
+                            <label class="form-check-label" for="isCapital">Is this a Capital City?</label>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Save City</button>
+                            <a th:href="@{/cities}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

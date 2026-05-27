@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <title>Create Account</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="card-title text-center">Sign Up</h3>
+                        <form th:action="@{/register}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" name="username" class="form-control" required>
+                            </div>
+                             <div class="mb-3">
+                                <label class="form-label">Role</label>
+                                <input type="text" name="role" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" name="password" class="form-control" required>
+                            </div>
+                            <!-- Hidden role for default users -->
+                            <!-- <input type="hidden" name="role" value="USER"> -->
+                            
+                            <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                        </form>
+                        <div class="mt-3 text-center">
+                            <small>Already have an account? <a th:href="@{/login}">Login here</a></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

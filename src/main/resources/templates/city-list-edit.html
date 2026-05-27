@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Bulk Update Cities</title>
+<link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+<!-- 
+	<div id="auth-config"
+		th:data-logged-in="${#authorization.expression('isAuthenticated()')}"
+		style="display: none;"></div>
+ -->
+ 
+	<div id="auth-config"
+		th:data-logged-in="${#authorization.expression('isAuthenticated()')}"
+		th:data-username="${#authentication.name}" style="display: none;">
+	</div>
+
+	<!-- Login Button (Visible to Guests) -->
+	<a id="btnLogin" th:href="@{/login}" class="btn btn-primary">Login</a>
+
+	<!-- Logout Button (Visible to Logged-in Users) -->
+	<form id="btnLogout" th:action="@{/logout}" method="post"
+		style="display: none;">
+		<button type="submit" class="btn btn-danger">Logout</button>
+	</form>
+
+	<script th:src="@{/js/auth-toggle.js}"></script>
+	
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h2>City Management (Bulk Edit)</h2>
+		<a th:href="@{/create-city}" class="btn btn-success">Add Single
+			City</a>
+	</div>
+
+	<form th:action="@{/cities/update-all}" th:object="${wrapper}"
+		method="post">
+		<table class="table table-hover align-middle">
+			<thead class="table-dark">
+				<tr>
+					<th>ID</th>
+					<th>English Name</th>
+					<th>Original Name</th>
+					<th>Country</th>
+					<th>Capital?</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="city, itemStat : *{cities}">
+					<!-- Hidden ID is required for JPA update -->
+					<td><span th:text="${city.id}"></span> <input type="hidden"
+						th:field="*{cities[__${itemStat.index}__].id}" /></td>
+					<td><input type="text" class="form-control"
+						th:field="*{cities[__${itemStat.index}__].englishName}" required />
+					</td>
+					<td><input type="text" class="form-control"
+						th:field="*{cities[__${itemStat.index}__].originalName}" /></td>
+					<td><input type="text" class="form-control"
+						th:field="*{cities[__${itemStat.index}__].country}" required /></td>
+					<td class="text-center"><input type="checkbox"
+						class="form-check-input"
+						th:field="*{cities[__${itemStat.index}__].isCapital}" /></td>
+					<td><a th:href="@{/cities/delete/{id}(id=${city.id})}"
+						class="btn btn-danger btn-sm"
+						onclick="return confirm('Are you sure you want to delete this city?')">
+							Delete </a></td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div class="sticky-bottom bg-white p-3 border-top text-end">
+			<button type="submit" class="btn btn-primary btn-lg">Save
+				All Changes</button>
+		</div>
+	</form>
+
+</body>
+</html>
